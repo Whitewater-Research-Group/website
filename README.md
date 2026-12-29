@@ -82,3 +82,21 @@ Welcome to the WWRG website project! This guide provides instructions for develo
 
   Refer to the project’s architecture for detailed information on project structure, development guidelines, and other relevant details.
 
+## Deployment (Easypanel)
+
+This project is configured for seamless deployment on **Easypanel** using Docker and Nginx, with built-in support for React Router client-side routing.
+
+### Prerequisites
+Ensure the following files are committed to the root of your repository:
+- `Dockerfile` (multi-stage Vite build + Nginx server)
+- `nginx.conf` (SPA fallback routing configuration)
+- `.dockerignore`
+
+### Setup Steps
+1. **Create Service:** In your Easypanel project, click **+ Service** → **App**.
+2. **Connect Source:** Under the **Source** tab, connect your Git repository and select your target branch. *(Optional: Enable **Auto Deploy** for automatic updates on push).*
+3. **Configure Build:** Under the **Build** tab, select **Dockerfile** and set the path to `./Dockerfile`.
+4. **Set Domain & Port:** Under the **Domains** tab, attach your domain and ensure the internal container port is set to **`80`**.
+5. **Deploy:** Click **Deploy** to build and launch the site.
+
+> **Note:** If your app uses `VITE_*` environment variables, add them under the **Environment** tab in Easypanel before triggering a build.
