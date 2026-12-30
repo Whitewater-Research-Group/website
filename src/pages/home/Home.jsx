@@ -1,15 +1,15 @@
 import React from "react";
-import { BiRightArrow } from "react-icons/bi";
 import Navbar from "../../components/Navbar";
 import Footer from "../../components/Footer";
-import BackgroundImage from "../../assets/office.png";
-import PersonalizedInvitation from "../../components/Invitation";
 import { ArrowRight, ArrowRightCircle } from "lucide-react";
 import AboutSection from "../../components/About";
 import Researches from "../../components/Researches";
 import WhyChooseUs from "../../components/Why";
+import homeData from "../../content/home.json";
 
 function Home() {
+  const { hero, stats, conferenceBanner } = homeData;
+
   return (
     <div className="flex flex-col min-h-screen">
       <Navbar />
@@ -19,7 +19,7 @@ function Home() {
         <div className="absolute inset-0">
           <div
             className="absolute inset-0 bg-cover bg-center transform scale-105 animate-subtle-zoom"
-            style={{ backgroundImage: `url(${BackgroundImage})` }}
+            style={{ backgroundImage: `url(${hero.backgroundImage})` }}
           />
           <div className="absolute inset-0 bg-gradient-to-b from-black/80 via-black/80 to-black/80 lg:from-black/60 lg:via-black/60 lg:to-black/60" />
         </div>
@@ -33,40 +33,37 @@ function Home() {
                 <div className="inline-block">
                   <span className="inline-flex items-center px-4 py-1.5 rounded-full bg-orange-500/10 text-orange-500 font-medium text-sm animate-fade-in-up">
                     <span className="w-2 h-2 rounded-full bg-orange-500 mr-2 animate-pulse" />
-                    Research & Innovation Hub
+                    {hero.badge}
                   </span>
                 </div>
 
                 <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white leading-tight animate-fade-in-up [animation-delay:200ms]">
-                  Driving Innovation and Impact
+                  {hero.titleMain}
                   <span className="block text-orange-400">
-                    Nigeria to the World
+                    {hero.titleHighlight}
                   </span>
                 </h1>
 
                 <p className="text-lg md:text-xl text-gray-200 leading-relaxed animate-fade-in-up [animation-delay:400ms]">
-                  The White Water Research Group is a Nigerian-based team
-                  of passionate innovators and problem-solvers that are commited to
-                  solving real-world challenges across the various aspects of
-                  life.
+                  {hero.description}
                 </p>
 
                 <div className="flex flex-wrap gap-4 pt-4 animate-fade-in-up [animation-delay:600ms]">
                   <a
-                    href="/contact"
+                    href={hero.primaryButton.link}
                     className="group inline-flex items-center px-6 py-3 bg-orange-500 text-white rounded-lg 
                     hover:bg-orange-600 transition-all duration-300 shadow-lg hover:shadow-orange-500/25"
                   >
-                    <span className="font-medium">Get in Touch</span>
+                    <span className="font-medium">{hero.primaryButton.text}</span>
                     <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" />
                   </a>
 
                   <a
-                    href="/events"
+                    href={hero.secondaryButton.link}
                     className="group inline-flex items-center px-6 py-3 bg-white/10 text-white rounded-lg 
                     hover:bg-white/20 transition-all duration-300 backdrop-blur-sm"
                   >
-                    <span className="font-medium">Learn More</span>
+                    <span className="font-medium">{hero.secondaryButton.text}</span>
                     <ArrowRightCircle className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" />
                   </a>
                 </div>
@@ -75,12 +72,7 @@ function Home() {
 
             {/* Stats/Features Grid */}
             <div className="grid grid-cols-2 gap-4 lg:gap-6 animate-fade-in-up [animation-delay:800ms]">
-              {[
-                { number: "10+", label: "Research Projects" },
-                { number: "20+", label: "Team Members" },
-                { number: "10+", label: "Publications" },
-                { number: "3+", label: "Global Partners" },
-              ].map((stat, index) => (
+              {stats.map((stat, index) => (
                 <div
                   key={index}
                   className="p-6 rounded-xl bg-white/10 backdrop-blur-sm hover:bg-white/15 
@@ -116,25 +108,27 @@ function Home() {
       <AboutSection />
       <Researches />
       <WhyChooseUs />
-      <div className="bg-gradient-to-r from-[#CD5E49] to-[#E07A5F] text-white p-6 mb-8 rounded-lg shadow-lg max-w-3xl mx-auto mt-6">
-        <div className="text-center">
-          <h2 className="text-2xl font-bold mb-4">
-            📢 Don't Miss Out on Our Upcoming Conference!
-          </h2>
-          <p className="text-lg mb-6">
-            Join thought leaders, innovators, and experts as we explore
-            groundbreaking solutions to today's challenges.
-          </p>
-          <a
-            href="/events"
-            className="group inline-flex items-center px-6 py-3 bg-white/10 text-white rounded-lg 
-                    hover:bg-white/20 transition-all duration-300 backdrop-blur-sm"
-          >
-            <span className="font-medium">Register Now</span>
-            <ArrowRightCircle className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" />
-          </a>
+
+      {conferenceBanner.enabled && (
+        <div className="bg-gradient-to-r from-[#CD5E49] to-[#E07A5F] text-white p-6 mb-8 rounded-lg shadow-lg max-w-3xl mx-auto mt-6">
+          <div className="text-center">
+            <h2 className="text-2xl font-bold mb-4">
+              {conferenceBanner.title}
+            </h2>
+            <p className="text-lg mb-6">
+              {conferenceBanner.description}
+            </p>
+            <a
+              href={conferenceBanner.buttonLink}
+              className="group inline-flex items-center px-6 py-3 bg-white/10 text-white rounded-lg 
+                      hover:bg-white/20 transition-all duration-300 backdrop-blur-sm"
+            >
+              <span className="font-medium">{conferenceBanner.buttonText}</span>
+              <ArrowRightCircle className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" />
+            </a>
+          </div>
         </div>
-      </div>
+      )}
 
       <Footer />
     </div>

@@ -100,3 +100,56 @@ Ensure the following files are committed to the root of your repository:
 5. **Deploy:** Click **Deploy** to build and launch the site.
 
 > **Note:** If your app uses `VITE_*` environment variables, add them under the **Environment** tab in Easypanel before triggering a build.
+
+
+## Content Management (Self-Hosted Decap CMS)
+
+This project uses **Decap CMS** with a self-hosted GitHub OAuth provider on **Easypanel**, allowing authorized staff to edit site content and upload images at `/admin` without touching code or managing a database.
+
+### 1. Project Structure
+Editable content is decoupled from React components and stored as JSON files inside `src/content/`:
+- `public/admin/index.html` — Loads the Decap CMS admin interface.
+- `public/admin/config.yml` — Defines editable collections, fields, and media paths.
+- `public/uploads/` — Stores uploaded images (such as researcher photos and banners).
+- `src/content/` — Holds editable JSON data files (e.g., `home.json`, `about.json`).
+
+### 2. Create a GitHub OAuth App
+1. Go to **GitHub → Settings → Developer settings → OAuth Apps → New OAuth App**.
+2. Fill in the application details:
+   - **Application name:** `WWRG Website CMS`
+   - **Homepage URL:** `https://your-website-domain.com`
+   - **Authorization callback URL:** `https://your-website-domain.com`
+3. Click **Register application** and copy the **Client ID** and **Client Secret**.
+
+### 3. Deploy the OAuth Proxy on Easypanel
+1. In your Easypanel project, click **+ Service** → **App**.
+2. Under the **Source** tab, select **Docker Image** and enter:
+   ```text
+   vencax/netlify-cms-github-oauth-provider:latest
+   ```
+3. Under the **Environment** tab, add your GitHub OAuth credentials:
+   ```env
+   OAUTH_CLIENT_ID=your_github_client_id
+   OAUTH_CLIENT_SECRET=your_github_client_secret
+   ```
+4. Under the **Domains** tab, attach your OAuth subdomain (`https://your-website-domain.com`) pointing to port **`3000`**, then click **Deploy**.
+
+### 4. Configure CMS & Nginx Routing
+1. Update `base_url` in `public/admin/config.yml` to match your OAuth proxy domain:
+   ```yaml
+   backend:
+     name: github
+     repo: Whitewater-Research-Group/website
+     branch: main
+     base_url: https://your-website-domain.com
+   ```
+2. Ensure `nginx.conf` routes `/admin` cleanly before the React SPA fallback:
+   ```nginx
+   location /admin {
+       try_files uri uri/ /admin/index.html;
+   }
+   ```
+
+### 5. Granting Staff Access
+1. Add staff members as collaborators with **Write** access under **Repository Settings → Collaborators & teams**.
+2. Staff can sign in at `https://your-website-domain.com` using their GitHub accounts. Saving changes automatically commits updates to `main` and triggers an Easypanel rebuild.

@@ -1,0 +1,56 @@
+{
+  "heading": "Our Research",
+  "subheading": "Check out the projects that we have worked on for addressing global problems and defining the further evolution of technologies.",
+  "viewMoreText": "View More Research",
+  "viewMoreLink": "/research",
+  "projects": [
+    {
+      "id": 1,
+      "title": "Smart Grid Optimization with AI",
+      "category": "Energy & AI",
+      "description": "Developing AI-driven algorithms to optimize the operation and management of smart grids, enhancing energy distribution efficiency, load balancing, and integration of renewable sources like solar and wind power.",
+      "image": "/uploads/onehealth.png",
+      "link": "#"
+    },
+    {
+      "id": 2,
+      "title": "Renewable Energy Forecasting",
+      "category": "Clean Energy",
+      "description": "Creating advanced machine learning models that predict renewable energy generation, helping energy providers and grid operators make informed decisions about energy supply and demand, leading to improved grid stability and energy resource allocation.",
+      "image": "/uploads/onehealth.png",
+      "link": "#"
+    },
+    {
+      "id": 3,
+      "title": "AI-Enhanced Energy Storage",
+      "category": "Energy Systems",
+      "description": "Exploring the application of AI techniques to optimize energy storage systems, such as battery management and control strategies, for efficient energy storage and utilization in both residential and industrial settings.",
+      "image": "/uploads/onehealth.png",
+      "link": "#"
+    },
+    {
+      "id": 4,
+      "title": "Carbon Footprint Tracking and Reduction",
+      "category": "Sustainability",
+      "description": "Developing software tools that allow individuals, organizations, and communities to track and reduce their carbon footprint through real-time monitoring of energy consumption, encouraging sustainable practices and behaviors.",
+      "image": "/uploads/onehealth.png",
+      "link": "#"
+    },
+    {
+      "id": 5,
+      "title": "Hybrid Renewable Energy Systems",
+      "category": "Clean Energy",
+      "description": "Investigating the synergies and optimization strategies between different renewable energy sources, like combining solar and wind energy, to create more reliable and consistent energy generation profiles.",
+      "image": "/uploads/onehealth.png",
+      "link": "#"
+    },
+    {
+      "id": 6,
+      "title": "One Health Ecosystem Monitoring with AI",
+      "category": "One Health",
+      "description": "Integrating data from various sources such as satellite imagery, sensor networks, and health records, to create predictive models that identify potential disease outbreaks, pollution events, or other environmental stressors that could impact both human and animal populations.",
+      "image": "/uploads/onehealth.png",
+      "link": "#"
+    }
+  ]
+}

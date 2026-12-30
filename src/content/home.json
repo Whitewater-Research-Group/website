@@ -1,0 +1,30 @@
+{
+  "hero": {
+    "badge": "Research & Innovation Hub",
+    "titleMain": "Driving Innovation and Impact",
+    "titleHighlight": "Nigeria to the World",
+    "description": "The White Water Research Group is a Nigerian-based team of passionate innovators and problem-solvers that are commited to solving real-world challenges across the various aspects of life.",
+    "backgroundImage": "/uploads/office.png",
+    "primaryButton": {
+      "text": "Get in Touch",
+      "link": "/contact"
+    },
+    "secondaryButton": {
+      "text": "Learn More",
+      "link": "/events"
+    }
+  },
+  "stats": [
+    { "number": "10+", "label": "Research Projects" },
+    { "number": "20+", "label": "Team Members" },
+    { "number": "10+", "label": "Publications" },
+    { "number": "3+", "label": "Global Partners" }
+  ],
+  "conferenceBanner": {
+    "enabled": true,
+    "title": "📢 Don't Miss Out on Our Upcoming Conference!",
+    "description": "Join thought leaders, innovators, and experts as we explore groundbreaking solutions to today's challenges.",
+    "buttonText": "Register Now",
+    "buttonLink": "/events"
+  }
+}

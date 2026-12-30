@@ -1,0 +1,94 @@
+{
+  "heading": "Meet the Researchers",
+  "subheading": "Introducing the dedicated researchers and experts under the White Water Research Group",
+  "researchers": [
+    {
+      "id": 1,
+      "name": "Dr. E. Olaye",
+      "role": "Principal Investigator / UNIBEN",
+      "specialty": "Research Leadership",
+      "image": "/uploads/default-avatar.png",
+      "bio": "Leading research initiatives in healthcare innovation with over 15 years of experience.",
+      "email": "eddie.olaye@gmail.com",
+      "twitter": "@DrOlaye",
+      "website": "whitewaterresearch.com"
+    },
+    {
+      "id": 2,
+      "name": "Dr. Omorodion Irowa",
+      "role": "Surgeon",
+      "specialty": "Surgical Sciences / UNIBEN",
+      "image": "/uploads/default-avatar.png",
+      "bio": "Specializing in advanced surgical procedures and medical research.",
+      "email": "o.irowa@example.com",
+      "twitter": "@DrIrowa",
+      "website": "example.com/dr-irowa"
+    },
+    {
+      "id": 3,
+      "name": "Dr. O. Dele-Ogbeide",
+      "role": "Data Scientist",
+      "specialty": "Healthcare Analytics",
+      "image": "/uploads/default-avatar.png",
+      "bio": "Expertise in applying data science to improve healthcare outcomes.",
+      "email": "o.dele@example.com",
+      "twitter": "@DrDele",
+      "website": "example.com/dr-dele"
+    },
+    {
+      "id": 4,
+      "name": "Dr. Prudence Ehizuenlen",
+      "role": "Co-Researcher",
+      "specialty": "Clinical Research",
+      "image": "/uploads/default-avatar.png",
+      "bio": "Focused on bridging clinical practice and research methodologies.",
+      "email": "p.ehizuenlen@example.com",
+      "twitter": "@DrPrudence",
+      "website": "example.com/dr-prudence"
+    },
+    {
+      "id": 5,
+      "name": "Engr. Moses Omosigho",
+      "role": "Co-Researcher",
+      "specialty": "Biomedical Engineering",
+      "image": "/uploads/default-avatar.png",
+      "bio": "Bringing engineering expertise to medical research applications.",
+      "email": "m.omosigho@example.com",
+      "twitter": "@EngrMoses",
+      "website": "example.com/engr-moses"
+    },
+    {
+      "id": 6,
+      "name": "Dr. Florence Elei",
+      "role": "Co-Researcher",
+      "specialty": "Public Health",
+      "image": "/uploads/default-avatar.png",
+      "bio": "Dedicated to improving public health through research and practice.",
+      "email": "f.elei@example.com",
+      "twitter": "@DrElei",
+      "website": "example.com/dr-elei"
+    },
+    {
+      "id": 7,
+      "name": "Dr. Abraham Zirra",
+      "role": "Co-Researcher",
+      "specialty": "Epidemiology",
+      "image": "/uploads/default-avatar.png",
+      "bio": "Studying disease patterns and healthcare interventions.",
+      "email": "a.zirra@example.com",
+      "twitter": "@DrZirra",
+      "website": "example.com/dr-zirra"
+    },
+    {
+      "id": 8,
+      "name": "Mr. Yusuf Mshelia",
+      "role": "Co-Researcher",
+      "specialty": "Research Methodology",
+      "image": "/uploads/default-avatar.png",
+      "bio": "Expert in research design and implementation strategies.",
+      "email": "y.mshelia@example.com",
+      "twitter": "@YusufMshelia",
+      "website": "example.com/y-mshelia"
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+backend:
+  name: github
+  repo: Whitewater-Research-Group/website
+  branch: main
+  base_url: https://yourdomain.com # Replace with your Easypanel OAuth proxy URL
+
+media_folder: "public/uploads"
+public_folder: "/uploads"
+
+collections:
+  - name: "pages"
+    label: "Website Pages"
+    files:
+      - name: "home"
+        label: "Home Page"
+        file: "src/content/home.json"
+        fields:
+          - label: "Hero Section"
+            name: "hero"
+            widget: "object"
+            fields:
+              - { label: "Top Badge Text", name: "badge", widget: "string" }
+              - { label: "Main Headline", name: "titleMain", widget: "string" }
+              - { label: "Highlighted Headline", name: "titleHighlight", widget: "string" }
+              - { label: "Hero Description", name: "description", widget: "text" }
+              - { label: "Background Image", name: "backgroundImage", widget: "image", default: "/uploads/office.png" }
+              - label: "Primary Button"
+                name: "primaryButton"
+                widget: "object"
+                fields:
+                  - { label: "Button Text", name: "text", widget: "string" }
+                  - { label: "Button Link", name: "link", widget: "string" }
+              - label: "Secondary Button"
+                name: "secondaryButton"
+                widget: "object"
+                fields:
+                  - { label: "Button Text", name: "text", widget: "string" }
+                  - { label: "Button Link", name: "link", widget: "string" }
+          - label: "Stats Grid"
+            name: "stats"
+            widget: "list"
+            summary: "{{fields.number}} — {{fields.label}}"
+            fields:
+              - { label: "Number (e.g., 10+)", name: "number", widget: "string" }
+              - { label: "Label", name: "label", widget: "string" }
+          - label: "Conference Announcement Banner"
+            name: "conferenceBanner"
+            widget: "object"
+            fields:
+              - { label: "Show Banner on Homepage", name: "enabled", widget: "boolean", default: true }
+              - { label: "Banner Title", name: "title", widget: "string" }
+              - { label: "Banner Description", name: "description", widget: "text" }
+              - { label: "Button Text", name: "buttonText", widget: "string" }
+              - { label: "Button Link", name: "buttonLink", widget: "string" }
+
+      - name: "about"
+        label: "About Page (Researchers)"
+        file: "src/content/about.json"
+        fields:
+          - { label: "Page Heading", name: "heading", widget: "string" }
+          - { label: "Page Subheading", name: "subheading", widget: "text" }
+          - label: "Researchers"
+            name: "researchers"
+            widget: "list"
+            summary: "{{fields.name}} — {{fields.role}}"
+            fields:
+              - { label: "Full Name", name: "name", widget: "string" }
+              - { label: "Role / Title", name: "role", widget: "string" }
+              - { label: "Specialty", name: "specialty", widget: "string", required: false }
+              - { label: "Photo", name: "image", widget: "image", default: "/uploads/default-avatar.png" }
+              - { label: "Short Bio", name: "bio", widget: "text" }
+              - { label: "Email", name: "email", widget: "string", required: false }
+              - { label: "Twitter / X Handle", name: "twitter", widget: "string", required: false }
+              - { label: "Website URL", name: "website", widget: "string", required: false }
+
+      - name: "researches"
+        label: "Research Projects"
+        file: "src/content/researches.json"
+        fields:
+          - { label: "Section Heading", name: "heading", widget: "string" }
+          - { label: "Section Subheading", name: "subheading", widget: "text" }
+          - { label: "Bottom Button Text", name: "viewMoreText", widget: "string", required: false }
+          - { label: "Bottom Button Link", name: "viewMoreLink", widget: "string", required: false }
+          - label: "Projects"
+            name: "projects"
+            widget: "list"
+            summary: "{{fields.title}} ({{fields.category}})"
+            fields:
+              - { label: "Project Title", name: "title", widget: "string" }
+              - { label: "Category Badge (e.g., Clean Energy, One Health)", name: "category", widget: "string", required: false }
+              - { label: "Short Description", name: "description", widget: "text" }
+              - { label: "Cover Image", name: "image", widget: "image", default: "/uploads/onehealth.png" }
+              - { label: "Project Link / URL", name: "link", widget: "string", default: "#", required: false }
